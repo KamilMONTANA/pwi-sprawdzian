@@ -1,0 +1,57 @@
+% Kartka rozmiaru a4, pozioma, dwie kolumny
+\documentclass[a4paper,twocolumn, landscape, twoside]{article}
+
+% większy odstęp między kolumnami
+\setlength{\columnsep}{3cm}
+
+% UTF-8
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% Czcionka, która sensownie wygląda na monitorze.
+\usepackage{lmodern}
+
+% Przyjazne makra związane z tytułem używanie nazwy autora (\theauthor).
+\usepackage{titling}
+\setlength{\droptitle}{-2cm}
+
+% Język
+\usepackage[polish]{babel}
+% \usepackage[english]{babel}
+
+% Rózne przydatne paczki:
+% - znaczki matematyczne
+\usepackage{amsmath, amsfonts}
+% - wcięcie na początku pierwszego akapitu
+\usepackage{indentfirst}
+% - komenda \url 
+\usepackage{hyperref}
+% - dołączanie obrazków
+\usepackage{graphics}
+% - szersza strona
+\usepackage[nofoot,hdivide={2cm,*,2cm},vdivide={2cm,*,2cm}]{geometry}
+
+% dane autora
+\author{Kamil Pitner nr. Indeksu 370115}
+
+% Tego nie ruszaj
+\title{Raport z wykonania sprawdzianu z PWI}
+\date{Skompilowano \today}
+
+% początek dokumentu
+\begin{document}
+\maketitle
+
+\section*{Oświadczenie}
+\emph{Rozumiem, że na rozwiązanie zadań mam 44 minuty i że nie wolno mi wychodzić wcześniej.
+Rozumiem, że wolno mi korzystać ze statycznych stron internetowych, wyszukiwarek, sztucznej inteligencji oraz serwisu skos, ale \textbf{nie wolno} mi się komunikować z innymi osobami,
+w tym mieć otwarte komunikatory takie, jak instagram, messenger, gmail czy fora dyskusyjne. 
+Rozumiem, że za naruszenie tych zasad grozi mi do 15 ujemnych punktów.}
+
+\hfill \theauthor
+
+\section{Rozwiązanie zadania 1}
+Skopiuj ten nagłówek odpowiednią liczbę razy (tyle, ile jest zadań), a~tutaj umieść rozwiązania. 
+\[\forall x . \exists y . R(x, y) \Rightarrow R(y, x) \]
+
+\end{document}
