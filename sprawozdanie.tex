@@ -30,6 +30,13 @@
 \usepackage{graphics}
 % - szersza strona
 \usepackage[nofoot,hdivide={2cm,*,2cm},vdivide={2cm,*,2cm}]{geometry}
+% - proste apostrofy i cudzysłowy w kodzie
+\usepackage{upquote}
+% - kod i wyniki z zawijaniem długich linii
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{terminal}{Verbatim}{%
+  fontsize=\small, breaklines=true, breakanywhere=true,
+  breaksymbolleft={}, frame=leftline, framesep=3mm, xleftmargin=2mm}
 
 % dane autora
 \author{Kamil Pitner nr. Indeksu 370115}
@@ -51,7 +58,102 @@ Rozumiem, że za naruszenie tych zasad grozi mi do 15 ujemnych punktów.}
 \hfill \theauthor
 
 \section{Rozwiązanie zadania 1}
-Skopiuj ten nagłówek odpowiednią liczbę razy (tyle, ile jest zadań), a~tutaj umieść rozwiązania. 
-\[\forall x . \exists y . R(x, y) \Rightarrow R(y, x) \]
+
+\textbf{Polecenia:}
+\begin{terminal}
+mkdir sprawdzian
+cd sprawdzian
+cat /etc/hostname /brak /etc/debian_version > wyjscie.txt 2> bledy.txt
+cat /etc/hostname /brak /etc/debian_version > wszystko.txt 2>&1
+cat /etc/hostname /brak /etc/debian_version >> wszystko.txt 2>&1
+wc -l wszystko.txt
+\end{terminal}
+
+\textbf{Zawartość \texttt{bledy.txt}:}
+\begin{terminal}
+cat: /brak: Nie ma takiego pliku ani katalogu
+\end{terminal}
+
+\textbf{Zawartość \texttt{wszystko.txt}:}
+\begin{terminal}
+lab109-01.stud.ii
+cat: /brak: Nie ma takiego pliku ani katalogu
+bookworm/sid
+lab109-01.stud.ii
+cat: /brak: Nie ma takiego pliku ani katalogu
+bookworm/sid
+\end{terminal}
+
+\textbf{Wynik \texttt{wc -l wszystko.txt}:}
+\begin{terminal}
+6 wszystko.txt
+\end{terminal}
+
+\section{Rozwiązanie zadania 2}
+
+\textbf{Polecenia i wyniki:}
+\begin{terminal}
+$ sleep 900 &
+$ sleep 900 &
+$ sleep 900 &
+$ ps aux | grep "sleep 900" | wc -l
+4
+$ ps -u "$USER" -o args | grep "[s]leep 900" | wc -l
+3
+$ pkill -f "sleep 900"
+$ ps -u "$USER" -o args | grep "[s]leep 900" | wc -l
+0
+\end{terminal}
+
+\textbf{Wyjaśnienie:} pierwsza wersja potoku dała 4 zamiast 3, ponieważ
+\texttt{grep} liczy także własny proces, którego linia poleceń zawiera
+\texttt{sleep 900}. Wzorzec \texttt{[s]leep 900} pasuje do \texttt{sleep 900},
+ale nie do własnej linii \texttt{grep}, więc poprawiony potok daje 3.
+
+\section{Rozwiązanie zadania 3}
+
+\textbf{Polecenia:}
+\begin{terminal}
+cat > pokaz.sh << 'EOF'
+#!/bin/bash
+# wypisuje zawartość pliku podanego jako pierwszy argument
+cat "$1"
+EOF
+chmod +x pokaz.sh
+./pokaz.sh /etc/hostname
+cat > pokaz.sh << 'EOF'
+#!/bin/bash
+# wypisuje trzy ostatnie wiersze pliku (1. arg.) ze słowem (2. arg.)
+grep "$2" "$1" | tail -n 3
+EOF
+./pokaz.sh /etc/passwd nologin
+./pokaz.sh /etc/os-release VERSION
+\end{terminal}
+
+\textbf{Ostateczna treść \texttt{pokaz.sh}:}
+\begin{terminal}
+#!/bin/bash
+# wypisuje trzy ostatnie wiersze pliku (1. arg.) ze słowem (2. arg.)
+grep "$2" "$1" | tail -n 3
+\end{terminal}
+
+\textbf{Wynik \texttt{./pokaz.sh /etc/hostname} (pierwsza wersja skryptu):}
+\begin{terminal}
+lab109-01.stud.ii
+\end{terminal}
+
+\textbf{Wynik \texttt{./pokaz.sh /etc/passwd nologin}:}
+\begin{terminal}[fontsize=\footnotesize]
+fwupd-refresh:x:132:140:fwupd-refresh user,,,:/run/systemd:/usr/sbin/nologin
+systemd-coredump:x:998:998:systemd Core Dumper:/:/usr/sbin/nologin
+systemd-oom:x:131:139:systemd Userspace OOM Killer,,,:/run/systemd:/usr/sbin/nologin
+\end{terminal}
+
+\textbf{Wynik \texttt{./pokaz.sh /etc/os-release VERSION}:}
+\begin{terminal}
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+\end{terminal}
 
 \end{document}
