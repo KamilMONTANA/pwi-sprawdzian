@@ -36,6 +36,8 @@
 \usepackage{fancyvrb}
 \DefineVerbatimEnvironment{terminal}{Verbatim}{%
   fontsize=\small, breaklines=true}
+\DefineVerbatimEnvironment{terminalsmall}{Verbatim}{%
+  fontsize=\footnotesize, breaklines=true}
 
 % dane autora
 \author{Kamil Pitner nr. Indeksu 370115}
@@ -142,13 +144,11 @@ lab109-01.stud.ii
 \end{terminal}
 
 \textbf{Wynik \texttt{./pokaz.sh /etc/passwd nologin}:}
-{\footnotesize
-\begin{terminal}
+\begin{terminalsmall}
 fwupd-refresh:x:132:140:fwupd-refresh user,,,:/run/systemd:/usr/sbin/nologin
 systemd-coredump:x:998:998:systemd Core Dumper:/:/usr/sbin/nologin
 systemd-oom:x:131:139:systemd Userspace OOM Killer,,,:/run/systemd:/usr/sbin/nologin
-\end{terminal}
-}
+\end{terminalsmall}
 
 \textbf{Wynik \texttt{./pokaz.sh /etc/os-release VERSION}:}
 \begin{terminal}
