@@ -39,6 +39,9 @@
 \DefineVerbatimEnvironment{terminalsmall}{Verbatim}{%
   fontsize=\footnotesize, breaklines=true}
 
+% kolumny nie rozciągają się do dołu strony
+\raggedbottom
+
 % dane autora
 \author{Kamil Pitner nr. Indeksu 370115}
 
@@ -90,6 +93,7 @@ bookworm/sid
 6 wszystko.txt
 \end{terminal}
 
+\newpage
 \section{Rozwiązanie zadania 2}
 
 \textbf{Polecenia i wyniki:}
@@ -111,6 +115,7 @@ $ ps -u "$USER" -o args | grep "[s]leep 900" | wc -l
 \texttt{sleep 900}. Wzorzec \texttt{[s]leep 900} pasuje do \texttt{sleep 900},
 ale nie do własnej linii \texttt{grep}, więc poprawiony potok daje 3.
 
+\newpage
 \section{Rozwiązanie zadania 3}
 
 \textbf{Polecenia:}
